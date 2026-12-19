@@ -1,0 +1,7 @@
+{
+  "name": "VisageFolio: AI photo organizer",
+  "short_name": "VisageFolio",
+  "description": "Sort photos into folders by the people in them, privately on your own GPU.",
+  "start_url": "/", "display": "standalone", "background_color": "#dde7fc", "theme_color": "#dde7fc",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
