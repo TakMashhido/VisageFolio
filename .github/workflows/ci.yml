@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
@@ -11,8 +12,8 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm ci
@@ -20,9 +21,14 @@ jobs:
 
   tests:
     runs-on: ubuntu-latest
+    env:
+      # The GPU libraries unpack to about 6.5 GB, so link them instead of keeping two copies
+      UV_LINK_MODE: hardlink
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: uvx ruff check src tests
       - run: uv sync --locked
