@@ -1,0 +1,26 @@
+{
+  "name": "visagefolio-ui",
+  "private": true,
+  "version": "1.8.0",
+  "description": "Interface for VisageFolio, the AI face recognition photo organizer",
+  "author": "Koustav Kumar Mondal <koustav@koustavmondal.com>",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^6.0.1",
+    "@fontsource/poppins": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
