@@ -1,10 +1,14 @@
 """Fixtures. A fake engine turns each solid-colour "face" patch into a stable identity vector, so every test
 except the ones marked gpu runs in milliseconds without model weights."""
 
+from functools import partial
+
 import numpy as np
 import pytest
+import torch
 from PIL import Image
 
+from visagefolio import heads
 from visagefolio.api import Service, create_app
 from visagefolio.config import EMB_DIM, Paths
 from visagefolio.vision import Face
@@ -60,6 +64,13 @@ class FakeEngine:
             e = IDENTITY[name] + 0.7 * noise / np.linalg.norm(noise, axis=1, keepdims=True)
             out[i] = e / np.linalg.norm(e, axis=1, keepdims=True)
         return out
+
+
+@pytest.fixture(autouse=True)
+def short_training(monkeypatch):
+    """Without a graphics card a full training takes a minute. These made-up faces need far fewer steps."""
+    if not torch.cuda.is_available():
+        monkeypatch.setattr(heads, "fit_head", partial(heads.fit_head, steps=60))
 
 
 @pytest.fixture

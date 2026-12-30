@@ -115,8 +115,14 @@ def test_stopped_text_reading_stays_stopped(client, monkeypatch):
     import threading
 
     from visagefolio import prefs
-    s, go = client.service, threading.Event()
-    job = s.jobs.submit("words", "Reading text in photos", lambda j: j.stop.wait(10) and go.set(), background=True)
+    s, begun, go = client.service, threading.Event(), threading.Event()
+
+    def read(j):
+        begun.set()
+        if j.stop.wait(10):
+            go.set()
+    job = s.jobs.submit("words", "Reading text in photos", read, background=True)
+    assert begun.wait(10)
     assert client.post(f"/api/jobs/{job.id}/cancel").json()["ok"]
     s.jobs.wait_idle(10)
     assert go.is_set() and not prefs.load(s.db).auto_text
